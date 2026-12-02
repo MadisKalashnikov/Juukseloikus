@@ -102,6 +102,6 @@ document.querySelectorAll(".lang-switch button").forEach(btn => {
   btn.addEventListener("click", () => setLanguage(btn.dataset.lang));
 });
 
-let savedLang = "et";
-try { savedLang = localStorage.getItem("lang") || "et"; } catch (e) {}
-if (savedLang !== "et" && translations[savedLang]) setLanguage(savedLang);
+let savedLang = "fi";
+try { savedLang = localStorage.getItem("lang") || "fi"; } catch (e) {}
+if (savedLang !== "fi" && translations[savedLang]) setLanguage(savedLang);
