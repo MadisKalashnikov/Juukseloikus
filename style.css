@@ -56,7 +56,7 @@
 :lang(ru) .title,
 :lang(ru) footer h3,
 :lang(ru) .price-group h3 { font-weight: 900; letter-spacing: -.01em; }
-:lang(ru) .fade-title { font-size: clamp(38px, 5vw, 82px); }
+:lang(ru) .fade-title { font-size: clamp(38px, 5vw, 82px); max-width: none; }
 /* Soome pealkirjas on pikk sõna „KAMPAUKSESTA“ — väiksem suurus, et see mahuks */
 :lang(fi) .fade-title { font-size: clamp(44px, 5.4vw, 96px); }
 
@@ -225,8 +225,8 @@ nav {
   margin-bottom: 44px;
   max-width: 7.5em;
   overflow-wrap: break-word;
-  -webkit-hyphens: auto;
-  hyphens: auto;
+  -webkit-hyphens: manual;
+  hyphens: manual;
 }
 
 @supports ((-webkit-background-clip: text) or (background-clip: text)) {
@@ -694,7 +694,7 @@ footer p { font-size: 15px; }
 
   .fade-title { font-size: clamp(48px, 14.5vw, 80px); margin-bottom: 32px; }
   :lang(fi) .fade-title { font-size: clamp(30px, 11vw, 80px); font-size: min(12.5cqi, 80px); }
-  :lang(ru) .fade-title { font-size: clamp(26px, 8.6vw, 66px); font-size: min(9.5cqi, 66px); }
+  :lang(ru) .fade-title { font-size: clamp(26px, 8.6vw, 66px); font-size: min(11.5cqi, 66px); }
 
   .hero-actions { margin-bottom: 40px; }
 
