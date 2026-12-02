@@ -5,6 +5,7 @@
 
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#1A120D">
 
 <title>Juuksur Tanja</title>
 
@@ -12,6 +13,7 @@
 
 <meta name="keywords" content="meeste juuksur Tartu, fade lõikus, habeme hooldus, juuksur Tanja, juuksur, meeste juuksur, Tartu juuksur, soengud meestele, habeme hooldus Tartu">
 <link rel="icon" type="image/png" href="media/logo.webp">
+<link rel="preload" href="/fonts/Anton-Regular.woff" as="font" type="font/woff" crossorigin>
 <link rel="stylesheet" href="style.css">
 
 <script src="i18n.js" defer></script>
@@ -38,7 +40,7 @@
 
 <div class="logo-container">
 <a href="#top">
-    <img src="media/logo.webp" class="logo-img" alt="Meeste juuksur Tanja logo" width="60" height="60">
+    <img src="media/logo.webp" class="logo-img" alt="Meeste juuksur Tanja logo" width="52" height="52">
 </a>
     <a href="#top" class="title">Juuksur Tanja</a>
 </div>
@@ -47,7 +49,7 @@
     <li><a href="#teenused" data-i18n="nav_services">Teenused</a></li>
     <li><a href="#hinnakiri" data-i18n="nav_prices">Hinnakiri</a></li>
     <li><a href="#asukoht" data-i18n="nav_location">Asukoht</a></li>
-    <button data-url="https://bello.ee/juukseloikus" target="_blank" rel="noopener noreferrer" class="booking-btn" data-i18n="book">Broneeri aeg</button>
+    <li><a href="https://bello.ee/juukseloikus" target="_blank" rel="noopener noreferrer" class="booking-btn" data-i18n="book">Broneeri aeg</a></li>
 </ul>
 
 <div class="lang-switch">
@@ -56,139 +58,110 @@
     <button type="button" data-lang="ru" aria-label="Русский" title="Русский"><svg viewBox="0 0 33 22" width="26" height="18" aria-hidden="true"><rect width="33" height="7.34" fill="#fff"/><rect y="7.33" width="33" height="7.34" fill="#0039A6"/><rect y="14.66" width="33" height="7.34" fill="#D52B1E"/></svg></button>
 </div>
 
-<button class="menu-toggle" aria-label="Ava menüü">☰</button>
+<button class="menu-toggle" aria-label="Ava menüü" aria-expanded="false">
+    <span></span><span></span><span></span>
+</button>
 
 </nav>
 
 </header>
 
 <main>
+
 <section class="hero">
 
 <div class="hero-content">
 
-<h2 data-i18n="hero_title">Stiil algab soengust</h2>
+<p class="hero-sub" data-i18n="hero_sub">Meeste juuksur Tartus</p>
 
-<p data-i18n="hero_sub">Meeste juuksur Tartus</p>
+<h1 class="fade-title" data-i18n="hero_title">Stiil algab soengust</h1>
 
-<a href="https://bello.ee/juukseloikus" target="_blank" rel="noopener noreferrer" class="btn" data-i18n="book">Broneeri aeg</a>
-
+<div class="hero-actions">
+    <a href="https://bello.ee/juukseloikus" target="_blank" rel="noopener noreferrer" class="btn" data-i18n="book">Broneeri aeg</a>
+    <p class="hero-price"><span data-i18n="from">alates</span> <strong>10 €</strong></p>
 </div>
-</section>
-<section class="info-bar">
 
-    <div class="info-card">
-    <span class="info-dot"></span>
+<dl class="hero-facts">
     <div>
-        <h3 data-i18n="info_hours">Lahtioleku ajad</h3>
-        <p data-i18n="info_hours_val">E–L 10:00–20:00</p>
+        <dt data-i18n="info_hours">Lahtioleku ajad</dt>
+        <dd data-i18n="info_hours_val">E–L 10:00–20:00</dd>
     </div>
+    <div>
+        <dt data-i18n="info_location">Asukoht</dt>
+        <dd>Soola tn 2, Tartu</dd>
+    </div>
+</dl>
+
 </div>
 
-<div class="info-card right">
-    <span class="info-dot"></span>
-    <div>
-        <h3 data-i18n="info_location">Asukoht</h3>
-        <p>Soola tn 2, Tartu</p>
-    </div>
-</div>
+<figure class="hero-photo">
+    <img src="media/herobackground.webp" alt="Juuksuri käärid, kamm ja kaelahari puidust laual" width="1365" height="2048" fetchpriority="high">
+</figure>
 
 </section>
+
+
 <section id="teenused">
 
 <h2 data-i18n="services_h">Teenused</h2>
 
-<div class="cards">
+<div class="services">
 
-<div class="card">
-<img src="media/Meeste-loikus-1-scaled.webp" alt="Professionaalne meeste juukselõikus Tartus" loading="lazy" width="600" height="400">
+<article class="service">
+<img src="media/Meeste-loikus-1-scaled.webp" alt="Professionaalne meeste juukselõikus Tartus" loading="lazy" width="600" height="750">
 <h3 data-i18n="s1_h">Meeste lõikus</h3>
 <p data-i18n="s1_p">Klassikalised ja moodsad meeste lõikused vastavalt sinu stiilile.</p>
-</div>
+</article>
 
-<div class="card">
-<img src="media/photo-1599351431202-1e0f0137899a.avif" alt="Fade juukselõikus meeste juuksuris" loading="lazy" width="600" height="400">
+<article class="service">
+<img src="media/photo-1599351431202-1e0f0137899a.avif" alt="Fade juukselõikus meeste juuksuris" loading="lazy" width="600" height="750">
 <h3 data-i18n="s2_h">Fade lõikus</h3>
 <p data-i18n="s2_p">Täpne fade-tehnika, külgede viimistlus ja kaasaegne välimus.</p>
-</div>
+</article>
 
-<div class="card">
-<img src="media/photo-1621605815971-fbc98d665033.avif" alt="Habeme hooldus ja kujundamine Tartus" loading="lazy" width="600" height="400">
+<article class="service">
+<img src="media/photo-1621605815971-fbc98d665033.avif" alt="Habeme hooldus ja kujundamine Tartus" loading="lazy" width="600" height="750">
 <h3 data-i18n="s3_h">Habeme hooldus</h3>
-
 <p data-i18n="s3_p">Habeme piiramine, kujundamine ja korrektne viimistlus.</p>
+</article>
 
-</div>
 </div>
 </section>
-
-
 
 
 <section id="hinnakiri">
 
 <h2 data-i18n="prices_h">Hinnakiri</h2>
 
-<div class="price-table">
+<div class="price-board">
 
-<div class="row">
-<span data-i18n="p1">Mudellõikus</span>
-<strong>25 €</strong>
+<div class="price-group">
+<h3 data-i18n="g1">Lõikused</h3>
+<div class="row"><span data-i18n="p1">Mudellõikus</span><i></i><strong>25 €</strong></div>
+<div class="row"><span data-i18n="p2">Mudellõikus + peapesu</span><i></i><strong>27 €</strong></div>
+<div class="row"><span data-i18n="p9">Mullet / Crop juukselõikus</span><i></i><strong>25 €</strong></div>
+<div class="row"><span data-i18n="p10">Mullet / Crop + peapesu</span><i></i><strong>27 €</strong></div>
 </div>
 
-<div class="row">
-<span data-i18n="p2">Mudellõikus + peapesu</span>
-<strong>27 €</strong>
+<div class="price-group">
+<h3 data-i18n="g2">Fade</h3>
+<div class="row"><span data-i18n="p3">Fade lõikus</span><i></i><strong>27 €</strong></div>
+<div class="row"><span data-i18n="p5">Fade lõikus + peapesu</span><i></i><strong>29 €</strong></div>
+<div class="row"><span data-i18n="p4">Fade külgede värskendus</span><i></i><strong>20 €</strong></div>
 </div>
 
-<div class="row">
-<span data-i18n="p3">Fade lõikus</span>
-<strong>27 €</strong>
+<div class="price-group">
+<h3 data-i18n="g3">Masinalõikus</h3>
+<div class="row"><span data-i18n="p6">Masinalõikus</span><i></i><strong>20 €</strong></div>
+<div class="row"><span data-i18n="p8">Masinalõikus + peapesu</span><i></i><strong>22 €</strong></div>
+<div class="row"><span data-i18n="p7">Masinalõikus + fade küljed</span><i></i><strong>25 €</strong></div>
+<div class="row"><span data-i18n="p12">Pea paljaks ajamine</span><i></i><strong>15 €</strong></div>
 </div>
 
-<div class="row">
-<span data-i18n="p4">Fade külgede värskendus</span>
-<strong>20 €</strong>
-</div>
-
-<div class="row">
-<span data-i18n="p5">Fade lõikus + peapesu</span>
-<strong>29 €</strong>
-</div>
-
-<div class="row">
-<span data-i18n="p6">Masinalõikus</span>
-<strong>20 €</strong>
-</div>
-
-<div class="row">
-<span data-i18n="p7">Masinalõikus + fade küljed</span>
-<strong>25 €</strong>
-</div>
-
-<div class="row">
-<span data-i18n="p8">Masinalõikus + peapesu</span>
-<strong>22 €</strong>
-</div>
-
-<div class="row">
-<span data-i18n="p9">Mullet / Crop juukselõikus</span>
-<strong>25 €</strong>
-</div>
-
-<div class="row">
-<span data-i18n="p10">Mullet / Crop + peapesu</span>
-<strong>27 €</strong>
-</div>
-
-<div class="row">
-<span data-i18n="p11">Kerge habeme piiramine</span>
-<strong>10 €</strong>
-</div>
-
-<div class="row">
-<span data-i18n="p12">Pea paljaks ajamine</span>
-<strong>15 €</strong>
+<div class="price-group">
+<h3 data-i18n="g4">Habe</h3>
+<div class="row"><span data-i18n="p11">Kerge habeme piiramine</span><i></i><strong>10 €</strong></div>
+<a href="https://bello.ee/juukseloikus" target="_blank" rel="noopener noreferrer" class="btn btn-block" data-i18n="book">Broneeri aeg</a>
 </div>
 
 </div>
@@ -197,7 +170,16 @@
 
 
 <section id="asukoht">
-<h2 data-i18n="location_h">Asukoht</h2>
+
+<div class="visit">
+    <h2 data-i18n="location_h">Asukoht</h2>
+    <p class="visit-address">Soola tn 2, Tartu</p>
+    <dl class="visit-facts">
+        <dt data-i18n="info_hours">Lahtioleku ajad</dt>
+        <dd data-i18n="info_hours_val">E–L 10:00–20:00</dd>
+    </dl>
+    <a href="https://bello.ee/juukseloikus" target="_blank" rel="noopener noreferrer" class="btn" data-i18n="book">Broneeri aeg</a>
+</div>
 
 <iframe
     class="map"
@@ -213,10 +195,11 @@
 
 
 <footer>
+<img src="media/logo.webp" alt="" width="72" height="72" loading="lazy">
 <h3 data-i18n="footer_h">Meeste juuksur Tanja</h3>
 <p data-i18n="footer_p">© 2026 Kõik õigused kaitstud.</p>
-
 </footer>
-<a href="#top" class="back-to-top" aria-label="Tagasi üles" clicked="false">↑</a>
+
+<a href="#top" class="back-to-top" aria-label="Tagasi üles">↑</a>
 </body>
 </html>

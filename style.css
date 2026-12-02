@@ -1,497 +1,682 @@
+/* ---------- Fondid ---------- */
 @font-face {
-  font-family: 'Poppins';
-  font-style: normal;
+  font-family: 'Anton';
   font-weight: 400;
-  src: url(/fonts/Poppins-Regular.ttf) format('woff2');
+  src: url(/fonts/Anton-Regular.woff) format('woff');
   font-display: swap;
 }
-
 @font-face {
-  font-family: 'Poppins';
-  font-style: normal;
-  font-weight: 600;
-  src: url(/fonts/Poppins-SemiBold.ttf) format('woff2');
+  font-family: 'Fira Sans';
+  font-weight: 400;
+  src: url(/fonts/FiraSans-Regular.woff) format('woff');
   font-display: swap;
 }
-
 @font-face {
-  font-family: 'Poppins';
-  font-style: normal;
+  font-family: 'Fira Sans';
+  font-weight: 500;
+  src: url(/fonts/FiraSans-Medium.woff) format('woff');
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Fira Sans';
   font-weight: 700;
-  src: url(/fonts/Poppins-Bold.ttf) format('woff2');
+  src: url(/fonts/FiraSans-Bold.woff) format('woff');
   font-display: swap;
 }
+@font-face {
+  font-family: 'Fira Sans';
+  font-weight: 900;
+  src: url(/fonts/FiraSans-Black.woff) format('woff');
+  font-display: swap;
+}
+
+/* ---------- Värvid ja mõõdud ---------- */
+:root {
+  --espresso: #1A120D;
+  --walnut: #2B1D14;
+  --walnut-line: #4A3526;
+  --brass: #C9A04E;
+  --brass-deep: #A9823A;
+  --bristle: #EEE4CF;
+  --smoke: #A89A86;
+
+  --display: 'Anton', 'Fira Sans', Impact, sans-serif;
+  --body: 'Fira Sans', system-ui, sans-serif;
+
+  --wrap: 1200px;
+  --gutter: clamp(20px, 4vw, 40px);
+}
+
+/* Antonil pole kirillitsat — vene keeles kasutame Fira Sans Blacki */
+:lang(ru) { --display: 'Fira Sans', system-ui, sans-serif; }
+:lang(ru) .fade-title,
+:lang(ru) h2,
+:lang(ru) .title,
+:lang(ru) footer h3,
+:lang(ru) .price-group h3 { font-weight: 900; letter-spacing: -.01em; }
+:lang(ru) .fade-title { font-size: clamp(46px, 6.2vw, 100px); }
+
 html {
-    scroll-behavior: smooth;
-    scroll-padding-top: 40px;
+  scroll-behavior: smooth;
+  scroll-padding-top: 90px;
 }
 
 * {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
 
 body {
-    font-family: 'Poppins', sans-serif;
-    color: #333;
-    background: #fafafa;
+  font-family: var(--body);
+  font-size: 17px;
+  line-height: 1.55;
+  color: var(--bristle);
+  background: var(--espresso);
+  -webkit-font-smoothing: antialiased;
 }
 
+img { display: block; max-width: 100%; }
+
+a { color: inherit; }
+
+:focus-visible {
+  outline: 2px solid var(--brass);
+  outline-offset: 3px;
+}
+
+/* ---------- Päis ---------- */
 header {
-    position: fixed;
-    top: 0;
-    width: 100%;
-    background: #fff;
-    box-shadow: 0 2px 10px rgba(0,0,0,.08);
-    z-index: 100;
+  position: fixed;
+  top: 0;
+  width: 100%;
+  z-index: 100;
+  background: rgba(26, 18, 13, .92);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--walnut-line);
 }
 
 nav {
-    max-width: 1200px;
-    margin: auto;
-    padding: 13px 20px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
+  max-width: var(--wrap);
+  margin: auto;
+  padding: 12px var(--gutter);
+  display: flex;
+  align-items: center;
+  gap: 24px;
 }
 
 .logo-container {
-    display: flex;
-    align-items: center;
-    gap: 12px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-right: auto;
 }
 
 .logo-img {
-    height: 60px;
-    width: 60px;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
 }
 
 .title {
-    font-size: 24px;
-    font-weight: 700;
-    color: #111;
-    text-decoration: none;
+  font-family: var(--display);
+  font-size: 24px;
+  letter-spacing: .01em;
+  color: var(--bristle);
+  text-decoration: none;
 }
 
 .nav-links {
-    display: flex;
-    align-items: center;
-    gap: 30px;
-    list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  list-style: none;
 }
 
 .nav-links a {
-    text-decoration: none;
-    color: #444;
-    font-weight: 500;
+  text-decoration: none;
+  color: var(--bristle);
+  font-weight: 500;
+  font-size: 16px;
 }
+
+/* ---------- Nupud ---------- */
+.btn,
 .booking-btn {
-    border: none;
-    background: #614a30;
-    color: #fff !important;
-    padding: 12px 30px;
-    border-radius: 40px;
-    text-decoration: none;
-    font-weight: 600;
+  display: inline-block;
+  background: var(--brass);
+  color: var(--espresso) !important;
+  font-family: var(--body);
+  font-weight: 700;
+  text-decoration: none;
+  border: 0;
+  cursor: pointer;
+  transition: background .2s ease;
 }
 
-.hero {
-    height: 100vh;
-    background: url("./media/herobackground.webp") center/cover;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    position: relative;
-}
-
-.hero:before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: rgba(0,0,0,.45);
-}
-
-.hero-content {
-    position: relative;
-    text-align: center;
-    color: white;
-}
-
-.hero h1 {
-    font-size: 60px;
-}
-
-.hero p {
-    font-size: 22px;
-    margin: 25px 0 35px;
-}
-
-.info-bar {
-    max-width: 1100px;
-    margin: -80px auto 0;
-    position: relative;
-    z-index: 10;
-    background: white;
-    border-radius: 20px;
-    padding: 35px 40px;
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 25px;
-    box-shadow: 0 15px 40px rgba(0,0,0,.12);
-}
-
-.info-card {
-    display: flex;
-    align-items: center;
-    gap: 18px;
-    padding: 20px;
-    border-radius: 15px;
-    transition: .3s ease;
-}
-
-.info-card.right {
-    justify-content: flex-end;
-}
-
-.info-card span {
-    font-size: 35px;
-}
-
-.info-card h3 {
-    font-size: 18px;
-    margin-bottom: 8px;
-    color: #111;
-}
-
-.info-card p {
-    color: #666;
-    font-size: 15px;
+.booking-btn {
+  padding: 10px 20px;
+  border-radius: 4px;
+  font-size: 15px;
 }
 
 .btn {
-    background: #c49a6c;
-    color: white;
-    padding: 15px 35px;
-    border-radius: 40px;
-    text-decoration: none;
-    font-weight: 600;
+  padding: 17px 34px;
+  border-radius: 4px;
+  font-size: 18px;
 }
 
+.btn-block {
+  display: block;
+  text-align: center;
+  margin-top: 32px;
+}
+
+/* ---------- Hero ---------- */
+.hero {
+  max-width: none;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr);
+}
+
+.hero-content {
+  align-self: center;
+  justify-self: end;
+  width: 100%;
+  max-width: calc(var(--wrap) * .6);
+  padding: 140px var(--gutter) 80px;
+}
+
+.hero-sub {
+  font-size: 20px;
+  font-weight: 500;
+  color: var(--brass);
+  margin-bottom: 18px;
+}
+
+/* Allkiri: pealkiri on ise „fade“ — ülal täis, alt hajub peenteks joonteks */
+.fade-title {
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: clamp(68px, 9.4vw, 152px);
+  line-height: .9;
+  text-transform: uppercase;
+  letter-spacing: -.005em;
+  color: var(--bristle);
+  margin-bottom: 44px;
+  max-width: 7.5em;
+}
+
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+  .fade-title {
+    color: transparent;
+    background-image:
+      linear-gradient(to bottom, var(--bristle) 0 38%, rgba(238, 228, 207, 0) 78%),
+      repeating-linear-gradient(to bottom, var(--bristle) 0 3px, transparent 3px 7px);
+    background-size: 100% 100%, 100% 100%;
+    background-repeat: no-repeat, repeat;
+    -webkit-background-clip: text;
+    background-clip: text;
+    animation: fade-in 1.4s cubic-bezier(.2, .7, .2, 1) .15s both;
+  }
+}
+
+@keyframes fade-in {
+  from { background-size: 100% 0%, 100% 100%; }
+  to   { background-size: 100% 100%, 100% 100%; }
+}
+
+.hero-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 22px 28px;
+  margin-bottom: 56px;
+}
+
+.hero-price {
+  color: var(--smoke);
+  font-size: 17px;
+}
+
+.hero-price strong {
+  color: var(--bristle);
+  font-size: 22px;
+  font-weight: 700;
+  margin-left: 4px;
+}
+
+.hero-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px 48px;
+  padding-top: 24px;
+  border-top: 1px solid var(--walnut-line);
+}
+
+.hero-facts dt,
+.visit-facts dt {
+  font-size: 14px;
+  color: var(--smoke);
+  margin-bottom: 2px;
+}
+
+.hero-facts dd {
+  font-size: 18px;
+  font-weight: 500;
+}
+
+.hero-photo {
+  position: relative;
+  min-height: 100%;
+  overflow: hidden;
+}
+
+.hero-photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 40% 65%;
+}
+
+.hero-photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to right, var(--espresso) 0, rgba(26, 18, 13, 0) 28%);
+}
+
+/* ---------- Sektsioonid ---------- */
 section {
-    max-width: 1200px;
-    margin: auto;
-    padding: 90px 20px;
+  max-width: var(--wrap);
+  margin: auto;
+  padding: 120px var(--gutter);
 }
 
 h2 {
-    text-align: center;
-    font-size: 40px;
-    margin-bottom: 50px;
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: clamp(48px, 6vw, 84px);
+  line-height: .95;
+  text-transform: uppercase;
+  color: var(--bristle);
+  margin-bottom: 56px;
 }
 
-
-.cards {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-    gap: 30px;
+/* ---------- Teenused ---------- */
+.services {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
 }
 
-.card {
-    background: white;
-    border-radius: 12px;
-    overflow: hidden;
-    box-shadow: 0 10px 25px rgba(0,0,0,.08);
+.service img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-radius: 2px;
+  margin-bottom: 22px;
+  filter: saturate(.85);
 }
 
-.card img {
-    width: 100%;
-    height: 220px;
-    object-fit: cover;
-    transition: .3s;
+.service h3 {
+  font-size: 24px;
+  font-weight: 700;
+  margin-bottom: 8px;
 }
 
-.card h3 {
-    padding: 20px;
+.service p {
+  color: var(--smoke);
+  max-width: 32ch;
 }
 
-.card p {
-    padding: 0 20px 25px;
-    color: #666;
+/* ---------- Hinnakiri ---------- */
+#hinnakiri {
+  max-width: none;
+  background: var(--walnut);
 }
 
+#hinnakiri > * {
+  max-width: calc(var(--wrap) - 2 * var(--gutter));
+  margin-left: auto;
+  margin-right: auto;
+}
 
-.price-table {
-    max-width: 700px;
-    margin: auto;
+.price-board {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 64px 80px;
+}
+
+.price-group h3 {
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: 30px;
+  text-transform: uppercase;
+  color: var(--brass);
+  margin-bottom: 14px;
 }
 
 .row {
-    display: flex;
-    justify-content: space-between;
-    padding: 18px 0;
-    border-bottom: 1px solid #ddd;
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  padding: 11px 0;
+  font-size: 18px;
+}
+
+.row i {
+  flex: 1;
+  min-width: 20px;
+  border-bottom: 2px dotted #6B5340;
+  transform: translateY(-4px);
 }
 
 .row strong {
-    color: #614a30;
+  font-weight: 700;
+  font-size: 20px;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
 }
 
+/* ---------- Asukoht ---------- */
+#asukoht {
+  display: grid;
+  grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
+  gap: 64px;
+  align-items: stretch;
+}
 
-.address {
-    text-align: center;
-    line-height: 1.8;
-    margin-bottom: 30px;
+#asukoht h2 { margin-bottom: 28px; }
+
+.visit-address {
+  font-size: 26px;
+  font-weight: 500;
+  margin-bottom: 28px;
+}
+
+.visit-facts {
+  margin-bottom: 40px;
+}
+
+.visit-facts dd {
+  font-size: 20px;
+  font-weight: 500;
 }
 
 .map {
-    width: 100%;
-    height: 450px;
-    border: 0;
-    border-radius: 12px;
+  width: 100%;
+  min-height: 420px;
+  border: 0;
+  border-radius: 2px;
+  filter: grayscale(1) sepia(.35) contrast(.95);
 }
 
-
+/* ---------- Jalus ---------- */
 footer {
-    background: #222;
-    color: white;
-    text-align: center;
-    padding: 40px 20px;
+  border-top: 1px solid var(--walnut-line);
+  text-align: center;
+  padding: 56px 20px 64px;
+  color: var(--smoke);
 }
 
+footer img {
+  width: 72px;
+  height: 72px;
+  margin: 0 auto 16px;
+  border-radius: 50%;
+}
 
+footer h3 {
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: 24px;
+  color: var(--bristle);
+  margin-bottom: 4px;
+}
+
+footer p { font-size: 15px; }
+
+/* ---------- Menüü nupp ---------- */
 .menu-toggle {
-    display: none;
-    background: none;
-    border: 0;
-    font-size: 32px;
-    cursor: pointer;
+  display: none;
+  width: 44px;
+  height: 44px;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+  padding: 0 10px;
 }
+
+.menu-toggle span {
+  display: block;
+  height: 2px;
+  background: var(--bristle);
+  transition: transform .2s ease, opacity .2s ease;
+}
+
+.menu-toggle[aria-expanded="true"] span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+.menu-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+.menu-toggle[aria-expanded="true"] span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+
+/* ---------- Tagasi üles ---------- */
 .back-to-top {
-    position: fixed;
-    right: 25px;
-    bottom: 25px;
-    width: 45px;
-    height: 45px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: #c49a6c;
-    color: white;
-    text-decoration: none;
-    border-radius: 50%;
-    font-size: 22px;
-    font-weight: 600;
-    opacity: 0;
-    pointer-events: none;
-    transform: translateY(30px) scale(.8);
-    transition: opacity .4s ease, transform .4s ease;
-    box-shadow: 0 5px 15px rgba(0,0,0,.15);
-    z-index: 99;
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  width: 46px;
+  height: 46px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--brass);
+  color: var(--espresso);
+  text-decoration: none;
+  border-radius: 50%;
+  font-size: 22px;
+  font-weight: 700;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(20px);
+  transition: opacity .3s ease, transform .3s ease;
+  z-index: 99;
 }
 
 .back-to-top.show {
-    opacity: .85;
-    pointer-events: auto;
-    transform: translateY(0) scale(1);
+  opacity: 1;
+  pointer-events: auto;
+  transform: none;
 }
+
+/* ---------- Keelevalik ---------- */
 .lang-switch {
-    display: flex;
-    gap: 8px;
-    margin-left: 20px;
+  display: flex;
+  gap: 6px;
 }
 
 .lang-switch button {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 3px;
-    border: 2px solid transparent;
-    background: none;
-    border-radius: 6px;
-    cursor: pointer;
-    opacity: .55;
-    transition: .2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3px;
+  border: 2px solid transparent;
+  background: none;
+  border-radius: 5px;
+  cursor: pointer;
+  opacity: .5;
+  transition: opacity .2s;
 }
 
 .lang-switch button svg {
-    display: block;
-    border-radius: 3px;
-    box-shadow: 0 0 0 1px rgba(0,0,0,.15);
+  display: block;
+  border-radius: 2px;
 }
 
 .lang-switch button.active {
-    border-color: #614a30;
-    opacity: 1;
+  border-color: var(--brass);
+  opacity: 1;
 }
 
+/* ---------- Hover ---------- */
 @media (hover: hover) and (pointer: fine) {
-    .lang-switch button:hover {
-        opacity: 1;
-    }
+  .nav-links a:not(.booking-btn):hover,
+  .title:hover { color: var(--brass); }
+
+  .btn:hover,
+  .booking-btn:hover { background: var(--bristle); }
+
+  .lang-switch button:hover { opacity: 1; }
 }
 
-@media (max-width: 768px) {
-    .lang-switch {
-        margin-left: auto;
-        margin-right: 12px;
-        gap: 4px;
-    }
-}
-
-@media(max-width:768px) {
-
-    .menu-toggle {
-        display: block;
-    }
-
-    .nav-links {
-        display: none;
-        position: absolute;
-        right: 20px;
-        top: 90px;
-        background: white;
-        width: 220px;
-        padding: 20px;
-        flex-direction: column;
-        border-radius: 12px;
-        box-shadow: 0 10px 25px rgba(0,0,0,.15);
-    }
-
-    .nav-links.active {
-        display: flex;
-    }
-
-    .nav-links li {
-        padding: 12px 0;
-        border-bottom: 1px solid #eee;
-    }
-
-    .title {
-        font-size: 18px;
-    }
-
-    .logo-img {
-        height: 55px;
-        width: 55px;
-    }
-
-    .hero h1 {
-        font-size: 40px;
-    }
-     .info-bar {
-        margin: -40px 20px 0;
-        padding: 25px;
-        grid-template-columns: 1fr;
-    }
-
-    .info-card {
-    display: flex;
-    align-items: center;
-    gap: 18px;
-}
-    .back-to-top {
-        width: 40px;
-        height: 40px;
-        right: 15px;
-        bottom: 15px;
-        font-size: 18px;
-    }
-     .error-card {
-        padding: 45px 25px;
-    }
-
-    .error-card h2 {
-        font-size: 28px;
-    }
-
-    .error-buttons {
-        flex-direction: column;
-    }
-
-    .error-buttons a {
-        width: 100%;
-        text-align: center;
-    }
-}
-@media (hover: hover) and (pointer: fine) {
-    .title:hover {
-        color: #c49a6c;
-    }
-
-    .nav-links a:hover {
-        color: #c49a6c;
-    }
-
-    .booking-btn:hover {
-        background: #b08a5c;
-        cursor: pointer;
-    }
-
-    .info-card:hover {
-        background: #faf5ef;
-        transform: translateY(-5px);
-    }
-
-    .btn:hover {
-        background: #b08a5c;
-        transform: scale(1.05);
-    }
-
-    .card:hover img {
-        transform: scale(1.05);
-    }
-
-    .back-to-top:hover {
-        opacity: 1;
-        transform: translateY(-5px) scale(1.05);
-        cursor: pointer;
-    }
-}
+/* ---------- 404 ---------- */
 .error-page {
-    min-height: 100vh;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    padding: 140px 20px 60px;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 140px 20px 60px;
 }
 
 .error-card {
-    max-width: 650px;
-    width: 100%;
-    background: white;
-    border-radius: 18px;
-    padding: 60px 40px;
-    text-align: center;
-    box-shadow: 0 15px 40px rgba(0,0,0,.12);
+  max-width: 650px;
+  width: 100%;
+  text-align: center;
 }
 
 .error-card h1 {
-    font-size: clamp(90px, 15vw, 160px);
-    color: #c49a6c;
-    line-height: 1;
-    margin-bottom: 15px;
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: clamp(120px, 22vw, 220px);
+  line-height: .9;
+  color: var(--brass);
+  margin-bottom: 12px;
 }
 
 .error-card h2 {
-    margin-bottom: 20px;
-    font-size: 34px;
+  margin-bottom: 20px;
+  font-size: clamp(36px, 5vw, 52px);
 }
 
 .error-card p {
-    color: #666;
-    line-height: 1.7;
-    margin-bottom: 40px;
+  color: var(--smoke);
+  margin-bottom: 40px;
 }
 
 .error-buttons {
-    display: flex;
-    justify-content: center;
-    gap: 16px;
-    flex-wrap: wrap;
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  flex-wrap: wrap;
 }
 
-.error-buttons .booking-btn,
-.error-buttons .btn {
-    display: inline-block;
+.error-buttons .booking-btn {
+  padding: 17px 34px;
+  font-size: 18px;
+  background: transparent;
+  color: var(--bristle) !important;
+  box-shadow: inset 0 0 0 2px var(--brass);
+}
+
+.error-buttons .lang-switch { display: none; }
+
+/* ---------- Tahvel ---------- */
+@media (max-width: 960px) {
+  .nav-links { gap: 20px; }
+  .services { gap: 20px; }
+  .price-board { gap: 48px 48px; }
+}
+
+/* ---------- Mobiil ---------- */
+@media (max-width: 820px) {
+  body { font-size: 16px; }
+
+  nav { gap: 12px; padding-top: 10px; padding-bottom: 10px; }
+
+  .logo-img { width: 44px; height: 44px; }
+  .title { font-size: 20px; }
+
+  .menu-toggle { display: flex; }
+
+  .nav-links {
+    display: none;
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 100%;
+    background: var(--espresso);
+    border-bottom: 1px solid var(--walnut-line);
+    padding: 8px var(--gutter) 24px;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+  }
+
+  .nav-links.active { display: flex; }
+
+  .nav-links li { border-bottom: 1px solid var(--walnut-line); }
+  .nav-links li:last-child { border: 0; padding-top: 18px; }
+
+  .nav-links a { display: block; padding: 16px 0; font-size: 18px; }
+  .nav-links .booking-btn { text-align: center; padding: 15px; }
+
+  .hero {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto;
+    min-height: 0;
+  }
+
+  .hero-photo {
+    order: -1;
+    height: 46vh;
+    min-height: 300px;
+  }
+
+  .hero-photo::after {
+    background: linear-gradient(to bottom, rgba(26, 18, 13, .55) 0, rgba(26, 18, 13, 0) 28%, rgba(26, 18, 13, 0) 45%, var(--espresso) 92%);
+  }
+
+  .hero-content {
+    max-width: none;
+    padding: 0 var(--gutter) 64px;
+    margin-top: -11vh;
+    position: relative;
+  }
+
+  .fade-title { font-size: clamp(60px, 18vw, 96px); margin-bottom: 32px; }
+
+  .hero-actions { margin-bottom: 40px; }
+
+  section { padding: 80px var(--gutter); }
+
+  h2 { margin-bottom: 36px; }
+
+  .services { grid-template-columns: 1fr; gap: 48px; }
+  .service img { aspect-ratio: 3 / 2; }
+
+  .price-board { grid-template-columns: 1fr; gap: 44px; }
+
+  #asukoht { grid-template-columns: 1fr; gap: 40px; }
+  .map { min-height: 340px; }
+
+  .back-to-top { right: 16px; bottom: 16px; width: 42px; height: 42px; font-size: 19px; }
+}
+
+@media (max-width: 400px) {
+  .title { display: none; }
+  .row { font-size: 16px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
 }

@@ -3,83 +3,60 @@ const menu = document.querySelector(".nav-links");
 const backToTop = document.querySelector(".back-to-top");
 const hero = document.querySelector(".hero");
 
-const links = document.querySelectorAll(".nav-links a, .nav-links button");
-const logoLinks = document.querySelectorAll(".logo-container a");
+const anchorLinks = document.querySelectorAll('.nav-links a[href^="#"], .logo-container a[href^="#"]');
+
+function closeMenu() {
+    menu.classList.remove("active");
+    menuButton.setAttribute("aria-expanded", "false");
+}
 
 function scrollToElement(element) {
     if (!element) return;
 
-    const offset = 45;
+    const headerHeight = document.querySelector("header").offsetHeight;
 
     window.scrollTo({
-        top: element.offsetTop - offset,
-        behavior: "smooth"
-    });
-}
-
-function scrollToTop() {
-    window.scrollTo({
-        top: 0,
+        top: element === document.body ? 0 : element.offsetTop - headerHeight + 1,
         behavior: "smooth"
     });
 }
 
 window.addEventListener("scroll", () => {
-    if (window.scrollY > hero.offsetHeight) {
-        backToTop.classList.add("show");
-    } else {
-        backToTop.classList.remove("show");
-    }
-});
+    backToTop.classList.toggle("show", window.scrollY > hero.offsetHeight * .8);
+}, { passive: true });
 
-logoLinks.forEach(link => {
+anchorLinks.forEach(link => {
     link.addEventListener("click", (e) => {
         e.preventDefault();
-        scrollToTop();
-        menu.classList.remove("active");
+        closeMenu();
+
+        const target = document.getElementById(link.getAttribute("href").substring(1));
+        scrollToElement(target);
     });
 });
 
-links.forEach(link => {
-    link.addEventListener("click", (e) => {
-        e.preventDefault();
-
-        menu.classList.remove("active");
-
-        if (link.nodeName === "BUTTON") {
-            window.open(link.dataset.url, "_blank", "noopener,noreferrer");
-            return;
-        }
-
-        const targetId = link.getAttribute("href")?.substring(1);
-        const targetElement = document.getElementById(targetId);
-
-        scrollToElement(targetElement);
-    });
+// Broneerimislink (väline) sulgeb lihtsalt menüü
+menu.querySelectorAll('a:not([href^="#"])').forEach(link => {
+    link.addEventListener("click", closeMenu);
 });
 
 backToTop.addEventListener("click", (e) => {
     e.preventDefault();
-    scrollToTop();
-    backToTop.classList.remove("show");
+    window.scrollTo({ top: 0, behavior: "smooth" });
 });
 
 menuButton.addEventListener("click", (e) => {
     e.stopPropagation();
-    menu.classList.toggle("active");
+    const open = menu.classList.toggle("active");
+    menuButton.setAttribute("aria-expanded", String(open));
 });
 
 document.addEventListener("click", (e) => {
-    if (
-        !menu.contains(e.target) &&
-        !menuButton.contains(e.target)
-    ) {
-        menu.classList.remove("active");
+    if (!menu.contains(e.target) && !menuButton.contains(e.target)) {
+        closeMenu();
     }
 });
 
 document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape") {
-        menu.classList.remove("active");
-    }
+    if (e.key === "Escape") closeMenu();
 });
