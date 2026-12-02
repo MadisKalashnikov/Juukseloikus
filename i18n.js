@@ -1,0 +1,107 @@
+const translations = {
+  et: {
+    title: "Juuksur Tanja",
+    description: "Meeste juuksur Helsingis. Professionaalsed meeste juukselõikused, fade lõikused ja habeme hooldus. Broneeri aeg Juuksur Tanja juures.",
+    nav_services: "Teenused", nav_prices: "Hinnakiri", nav_location: "Asukoht",
+    book: "Broneeri aeg",
+    hero_title: "Stiil algab soengust", hero_sub: "Meeste juuksur Helsingis",
+    info_hours: "Lahtioleku ajad", info_hours_val: "E–L 10:00–20:00",
+    info_location: "Asukoht", info_phone: "Telefon",
+    services_h: "Teenused",
+    s1_h: "Meeste lõikus", s1_p: "Klassikalised ja moodsad meeste lõikused vastavalt sinu stiilile.",
+    s2_h: "Fade lõikus", s2_p: "Täpne fade-tehnika, külgede viimistlus ja kaasaegne välimus.",
+    s3_h: "Habeme hooldus", s3_p: "Habeme piiramine, kujundamine ja korrektne viimistlus.",
+    prices_h: "Hinnakiri",
+    p1: "Mudellõikus", p2: "Mudellõikus + peapesu", p3: "Fade lõikus",
+    p4: "Fade külgede värskendus", p5: "Fade lõikus + peapesu", p6: "Masinalõikus",
+    p7: "Masinalõikus + fade küljed", p8: "Masinalõikus + peapesu",
+    p9: "Mullet / Crop juukselõikus", p10: "Mullet / Crop + peapesu",
+    p11: "Kerge habeme piiramine", p12: "Pea paljaks ajamine",
+    location_h: "Asukoht",
+    footer_h: "Meeste juuksur Tanja", footer_p: "© 2026 Kõik õigused kaitstud.",
+    aria_menu: "Ava menüü", aria_top: "Tagasi üles",
+    err_title: "404 – Lehte ei leitud | Juuksur Tanja", err_h: "Lehte ei leitud",
+    err_p: "Vabandame, otsitud lehte ei eksisteeri või on see teisaldatud.",
+    err_home: "Avalehele"
+  },
+  fi: {
+    title: "Kampaaja Tanja",
+    description: "Miesten kampaaja Helsingissä. Ammattimaiset miesten hiusleikkaukset, fade-leikkaukset ja partahoito. Varaa aika Kampaajalta.",
+    nav_services: "Palvelut", nav_prices: "Hinnasto", nav_location: "Sijainti",
+    book: "Varaa aika",
+    hero_title: "Tyyli alkaa kampauksesta", hero_sub: "Miesten kampaaja Helsingissä",
+    info_hours: "Aukioloajat", info_hours_val: "Ma–La 10:00–20:00",
+    info_location: "Sijainti", info_phone: "Puhelin",
+    services_h: "Palvelut",
+    s1_h: "Miesten leikkaus", s1_p: "Klassiset ja modernit miesten leikkaukset tyylisi mukaan.",
+    s2_h: "Fade-leikkaus", s2_p: "Tarkka fade-tekniikka, sivujen viimeistely ja moderni ilme.",
+    s3_h: "Partahoito", s3_p: "Parran trimmaus, muotoilu ja huolellinen viimeistely.",
+    prices_h: "Hinnasto",
+    p1: "Mallileikkaus", p2: "Mallileikkaus + hiustenpesu", p3: "Fade-leikkaus",
+    p4: "Fade-sivujen päivitys", p5: "Fade-leikkaus + hiustenpesu", p6: "Koneleikkaus",
+    p7: "Koneleikkaus + fade-sivut", p8: "Koneleikkaus + hiustenpesu",
+    p9: "Mullet / Crop -leikkaus", p10: "Mullet / Crop + hiustenpesu",
+    p11: "Kevyt parran trimmaus", p12: "Pään ajaminen kaljuksi",
+    location_h: "Sijainti",
+    footer_h: "Miesten kampaaja Tanja", footer_p: "© 2026 Kaikki oikeudet pidätetään.",
+    aria_menu: "Avaa valikko", aria_top: "Takaisin ylös",
+    err_title: "404 – Sivua ei löytynyt | Kampaaja Tanja", err_h: "Sivua ei löytynyt",
+    err_p: "Pahoittelemme, etsimääsi sivua ei ole olemassa tai se on siirretty.",
+    err_home: "Etusivulle"
+  },
+  ru: {
+    title: "Парикмахер Таня",
+    description: "Мужской парикмахер в центре Хельсинки. Профессиональные мужские стрижки, fade-стрижки и уход за бородой. Запишитесь к парикмахеру Тане.",
+    nav_services: "Услуги", nav_prices: "Цены", nav_location: "Адрес",
+    book: "Записаться",
+    hero_title: "Стиль начинается со стрижки", hero_sub: "Мужской парикмахер в Хельсинки",
+    info_hours: "Часы работы", info_hours_val: "Пн–Сб 10:00–20:00",
+    info_location: "Адрес", info_phone: "Телефон",
+    services_h: "Услуги",
+    s1_h: "Мужская стрижка", s1_p: "Классические и современные мужские стрижки в соответствии с вашим стилем.",
+    s2_h: "Фейд-стрижка", s2_p: "Точная техника фейд, аккуратная обработка висков и современный вид.",
+    s3_h: "Уход за бородой", s3_p: "Подравнивание, моделирование и аккуратная отделка бороды.",
+    prices_h: "Цены",
+    p1: "Модельная стрижка", p2: "Модельная стрижка + мытьё головы", p3: "Фейд-стрижка",
+    p4: "Обновление боков фейд", p5: "Фейд-стрижка + мытьё головы", p6: "Стрижка машинкой",
+    p7: "Стрижка машинкой + фейд по бокам", p8: "Стрижка машинкой + мытьё головы",
+    p9: "Стрижка Маллет / Кроп", p10: "Маллет / Кроп + мытьё головы",
+    p11: "Лёгкое подравнивание бороды", p12: "Бритьё головы наголо",
+    location_h: "Адрес",
+    footer_h: "Мужской парикмахер Таня", footer_p: "© 2026 Все права защищены.",
+    aria_menu: "Открыть меню", aria_top: "Наверх",
+    err_title: "404 – Страница не найдена | Парикмахер Таня", err_h: "Страница не найдена",
+    err_p: "К сожалению, искомой страницы не существует или она была перемещена.",
+    err_home: "На главную"
+  }
+};
+
+function setLanguage(lang) {
+  const t = translations[lang] || translations.fi;
+
+  document.documentElement.lang = lang;
+  document.title = t[document.body?.dataset.titleKey] || t.title;
+  document.querySelector('meta[name="description"]')?.setAttribute("content", t.description);
+
+  document.querySelectorAll("[data-i18n]").forEach(el => {
+    const key = el.dataset.i18n;
+    if (t[key] !== undefined) el.textContent = t[key];
+  });
+
+  document.querySelector(".menu-toggle")?.setAttribute("aria-label", t.aria_menu);
+  document.querySelector(".back-to-top")?.setAttribute("aria-label", t.aria_top);
+
+  document.querySelectorAll(".lang-switch button").forEach(btn => {
+    btn.classList.toggle("active", btn.dataset.lang === lang);
+  });
+
+  try { localStorage.setItem("lang", lang); } catch (e) {}
+}
+
+document.querySelectorAll(".lang-switch button").forEach(btn => {
+  btn.addEventListener("click", () => setLanguage(btn.dataset.lang));
+});
+
+let savedLang = "et";
+try { savedLang = localStorage.getItem("lang") || "et"; } catch (e) {}
+if (savedLang !== "et" && translations[savedLang]) setLanguage(savedLang);

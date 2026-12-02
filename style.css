@@ -136,7 +136,7 @@ nav {
     border-radius: 20px;
     padding: 35px 40px;
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(2, 1fr);
     gap: 25px;
     box-shadow: 0 15px 40px rgba(0,0,0,.12);
 }
@@ -148,6 +148,10 @@ nav {
     padding: 20px;
     border-radius: 15px;
     transition: .3s ease;
+}
+
+.info-card.right {
+    justify-content: flex-end;
 }
 
 .info-card span {
@@ -290,6 +294,49 @@ footer {
     opacity: .85;
     pointer-events: auto;
     transform: translateY(0) scale(1);
+}
+.lang-switch {
+    display: flex;
+    gap: 8px;
+    margin-left: 20px;
+}
+
+.lang-switch button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 3px;
+    border: 2px solid transparent;
+    background: none;
+    border-radius: 6px;
+    cursor: pointer;
+    opacity: .55;
+    transition: .2s;
+}
+
+.lang-switch button svg {
+    display: block;
+    border-radius: 3px;
+    box-shadow: 0 0 0 1px rgba(0,0,0,.15);
+}
+
+.lang-switch button.active {
+    border-color: #614a30;
+    opacity: 1;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .lang-switch button:hover {
+        opacity: 1;
+    }
+}
+
+@media (max-width: 768px) {
+    .lang-switch {
+        margin-left: auto;
+        margin-right: 12px;
+        gap: 4px;
+    }
 }
 
 @media(max-width:768px) {
