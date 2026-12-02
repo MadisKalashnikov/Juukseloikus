@@ -32,9 +32,9 @@
 
 /* ---------- Värvid ja mõõdud ---------- */
 :root {
-  --espresso: #1A120D;
-  --walnut: #2B1D14;
-  --walnut-line: #4A3526;
+  --espresso: #2A1E16;
+  --walnut: #3A2A1F;
+  --walnut-line: #5A4434;
   --brass: #C9A04E;
   --brass-deep: #A9823A;
   --bristle: #EEE4CF;
@@ -55,9 +55,15 @@
 :lang(ru) footer h3,
 :lang(ru) .price-group h3 { font-weight: 900; letter-spacing: -.01em; }
 :lang(ru) .fade-title { font-size: clamp(46px, 6.2vw, 100px); }
+/* Soome pealkirjas on pikk sõna „KAMPAUKSESTA“ — väiksem suurus, et see mahuks */
+:lang(fi) .fade-title { font-size: clamp(52px, 6.6vw, 116px); }
+
+html, body { overflow-x: clip; }
 
 html {
   scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
   scroll-padding-top: 90px;
 }
 
@@ -91,7 +97,7 @@ header {
   top: 0;
   width: 100%;
   z-index: 100;
-  background: rgba(26, 18, 13, .92);
+  background: rgba(42, 30, 22, .92);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
   border-bottom: 1px solid var(--walnut-line);
@@ -111,6 +117,7 @@ nav {
   align-items: center;
   gap: 12px;
   margin-right: auto;
+  min-width: 0;
 }
 
 .logo-img {
@@ -125,7 +132,13 @@ nav {
   letter-spacing: .01em;
   color: var(--bristle);
   text-decoration: none;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
 }
+
+.logo-img { flex-shrink: 0; }
 
 .nav-links {
   display: flex;
@@ -209,6 +222,9 @@ nav {
   color: var(--bristle);
   margin-bottom: 44px;
   max-width: 7.5em;
+  overflow-wrap: break-word;
+  -webkit-hyphens: auto;
+  hyphens: auto;
 }
 
 @supports ((-webkit-background-clip: text) or (background-clip: text)) {
@@ -289,7 +305,7 @@ nav {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(to right, var(--espresso) 0, rgba(26, 18, 13, 0) 28%);
+  background: linear-gradient(to right, var(--espresso) 0, rgba(42, 30, 22, 0) 28%);
 }
 
 /* ---------- Sektsioonid ---------- */
@@ -375,9 +391,11 @@ h2 {
 .row i {
   flex: 1;
   min-width: 20px;
-  border-bottom: 2px dotted #6B5340;
+  border-bottom: 2px dotted #7C624C;
   transform: translateY(-4px);
 }
+
+.row span { min-width: 0; overflow-wrap: break-word; }
 
 .row strong {
   font-weight: 700;
@@ -642,10 +660,11 @@ footer p { font-size: 15px; }
   }
 
   .hero-photo::after {
-    background: linear-gradient(to bottom, rgba(26, 18, 13, .55) 0, rgba(26, 18, 13, 0) 28%, rgba(26, 18, 13, 0) 45%, var(--espresso) 92%);
+    background: linear-gradient(to bottom, rgba(42, 30, 22, .55) 0, rgba(42, 30, 22, 0) 28%, rgba(42, 30, 22, 0) 45%, var(--espresso) 92%);
   }
 
   .hero-content {
+    container-type: inline-size;
     max-width: none;
     padding: 0 var(--gutter) 64px;
     margin-top: -11vh;
@@ -653,6 +672,8 @@ footer p { font-size: 15px; }
   }
 
   .fade-title { font-size: clamp(60px, 18vw, 96px); margin-bottom: 32px; }
+  :lang(fi) .fade-title { font-size: clamp(34px, 13.4vw, 96px); font-size: min(15cqi, 96px); }
+  :lang(ru) .fade-title { font-size: clamp(30px, 10.5vw, 80px); font-size: min(11.5cqi, 80px); }
 
   .hero-actions { margin-bottom: 40px; }
 
@@ -671,8 +692,11 @@ footer p { font-size: 15px; }
   .back-to-top { right: 16px; bottom: 16px; width: 42px; height: 42px; font-size: 19px; }
 }
 
-@media (max-width: 400px) {
+@media (max-width: 480px) {
   .title { display: none; }
+}
+
+@media (max-width: 400px) {
   .row { font-size: 16px; }
 }
 
