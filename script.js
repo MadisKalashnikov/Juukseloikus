@@ -60,3 +60,18 @@ document.addEventListener("click", (e) => {
 document.addEventListener("keydown", (e) => {
     if (e.key === "Escape") closeMenu();
 });
+
+// Kaart laetakse alles klõpsu peale (Google Maps on ~470 KB JavaScripti)
+const mapFacade = document.querySelector(".map-facade");
+if (mapFacade) {
+    mapFacade.querySelector(".map-load").addEventListener("click", () => {
+        const iframe = document.createElement("iframe");
+        iframe.className = "map";
+        iframe.src = mapFacade.dataset.src;
+        iframe.title = mapFacade.dataset.title;
+        iframe.allowFullscreen = true;
+        iframe.referrerPolicy = "no-referrer-when-downgrade";
+        mapFacade.replaceWith(iframe);
+        iframe.focus();
+    });
+}

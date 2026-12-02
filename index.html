@@ -12,20 +12,39 @@
 <meta name="description" content="Miesten kampaaja Helsingissä. Ammattimaiset miesten hiusleikkaukset, fade-leikkaukset ja partahoito. Varaa aika Kampaajalta.">
 
 <meta name="keywords" content="miesten kampaaja Helsinki, parturi Helsinki, fade-leikkaus, partahoito, miesten hiustenleikkaus, kampaaja Tanja, mieskampaaja, parturi-kampaaja Helsinki">
-<link rel="icon" type="image/png" href="media/logo.webp">
-<link rel="preload" href="/fonts/Anton-Regular.woff" as="font" type="font/woff" crossorigin>
+<link rel="icon" type="image/webp" href="media/logo-144.webp">
+<link rel="apple-touch-icon" href="media/logo-144.png">
+<link rel="preload" href="/media/hero-720.avif" as="image" type="image/avif"
+      imagesrcset="/media/hero-480.avif 480w, /media/hero-720.avif 720w, /media/hero-840.avif 840w, /media/hero-1080.avif 1080w"
+      imagesizes="(max-width: 820px) 100vw, 43vw" fetchpriority="high">
+<link rel="preload" href="/fonts/Anton-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/FiraSans-400-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 
 <script src="i18n.js" defer></script>
 <script src="script.js" defer></script>
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-KW1P29FR4W"></script>
+<!-- Google tag (gtag.js) — laetakse alles pärast lehe laadimist, et leht avaneks kiiremini -->
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
-
   gtag('config', 'G-KW1P29FR4W');
+
+  (function () {
+    var loaded = false;
+    function loadGtag() {
+      if (loaded) return;
+      loaded = true;
+      var s = document.createElement('script');
+      s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtag/js?id=G-KW1P29FR4W';
+      document.head.appendChild(s);
+    }
+    ['scroll', 'pointerdown', 'keydown', 'touchstart'].forEach(function (e) {
+      window.addEventListener(e, loadGtag, { once: true, passive: true });
+    });
+    window.addEventListener('load', function () { setTimeout(loadGtag, 3500); });
+  })();
 </script>
 
 </head>
@@ -40,7 +59,7 @@
 
 <div class="logo-container">
 <a href="#top">
-    <img src="media/logo.webp" class="logo-img" alt="Kampaaja Tanja logo" width="52" height="52">
+    <img src="media/logo-144.webp" class="logo-img" alt="Kampaaja Tanja logo" width="52" height="52">
 </a>
     <a href="#top" class="title" data-i18n="title">Kampaaja Tanja</a>
 </div>
@@ -99,7 +118,10 @@
 </div>
 
 <figure class="hero-photo">
-    <img src="media/herobackground.webp" alt="Kampaajan sakset, kampa ja niskaharja puupöydällä" width="1365" height="2048" fetchpriority="high">
+    <picture>
+        <source type="image/avif" srcset="media/hero-480.avif 480w, media/hero-720.avif 720w, media/hero-840.avif 840w, media/hero-1080.avif 1080w" sizes="(max-width: 820px) 100vw, 43vw">
+        <img src="media/hero-720.webp" srcset="media/hero-480.webp 480w, media/hero-720.webp 720w, media/hero-840.webp 840w, media/hero-1080.webp 1080w" sizes="(max-width: 820px) 100vw, 43vw" alt="Kampaajan sakset, kampa ja niskaharja puupöydällä" width="1080" height="1620" fetchpriority="high">
+    </picture>
 </figure>
 
 </section>
@@ -112,19 +134,28 @@
 <div class="services">
 
 <article class="service">
-<img src="media/Meeste-loikus-1-scaled.webp" alt="Miesten hiustenleikkaus Helsingissä" loading="lazy" width="600" height="750">
+<picture>
+    <source type="image/avif" srcset="media/loikus-400.avif 400w, media/loikus-800.avif 800w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 30vw, 370px">
+    <img src="media/loikus-800.webp" srcset="media/loikus-400.webp 400w, media/loikus-800.webp 800w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 30vw, 370px" alt="Miesten hiustenleikkaus Helsingissä" loading="lazy" decoding="async" width="800" height="1200">
+</picture>
 <h3 data-i18n="s1_h">Miesten leikkaus</h3>
 <p data-i18n="s1_p">Klassiset ja modernit miesten leikkaukset tyylisi mukaan.</p>
 </article>
 
 <article class="service">
-<img src="media/photo-1599351431202-1e0f0137899a.avif" alt="Fade-leikkaus" loading="lazy" width="600" height="750">
+<picture>
+    <source type="image/avif" srcset="media/fade-400.avif 400w, media/fade-800.avif 800w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 30vw, 370px">
+    <img src="media/fade-800.webp" srcset="media/fade-400.webp 400w, media/fade-800.webp 800w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 30vw, 370px" alt="Fade-leikkaus" loading="lazy" decoding="async" width="800" height="1198">
+</picture>
 <h3 data-i18n="s2_h">Fade-leikkaus</h3>
 <p data-i18n="s2_p">Tarkka fade-tekniikka, sivujen viimeistely ja moderni ilme.</p>
 </article>
 
 <article class="service">
-<img src="media/photo-1621605815971-fbc98d665033.avif" alt="Partahoito ja parran muotoilu" loading="lazy" width="600" height="750">
+<picture>
+    <source type="image/avif" srcset="media/habe-400.avif 400w, media/habe-800.avif 800w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 30vw, 370px">
+    <img src="media/habe-800.webp" srcset="media/habe-400.webp 400w, media/habe-800.webp 800w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 30vw, 370px" alt="Partahoito ja parran muotoilu" loading="lazy" decoding="async" width="800" height="533">
+</picture>
 <h3 data-i18n="s3_h">Partahoito</h3>
 <p data-i18n="s3_p">Parran trimmaus, muotoilu ja huolellinen viimeistely.</p>
 </article>
@@ -187,13 +218,10 @@
     <a href="https://bello.ee/juukseloikus" target="_blank" rel="noopener noreferrer" class="btn" data-i18n="book">Varaa aika</a>
 </div>
 
-<iframe
-    class="map"
-    title="Editha Ilusalong Tartu asukoht kaardil"
-    src="https://www.google.com/maps?q=Editha+Ilusalong+Tartu&output=embed"
-    loading="lazy"
-    allowfullscreen>
-</iframe>
+<div class="map map-facade" data-src="https://www.google.com/maps?q=Editha+Ilusalong+Tartu&output=embed" data-title="Editha Ilusalong Tartu asukoht kaardil">
+    <button type="button" class="map-load btn" data-i18n="map_show">Näytä kartta</button>
+    <a class="map-open" href="https://www.google.com/maps?q=Editha+Ilusalong+Tartu" target="_blank" rel="noopener noreferrer" data-i18n="map_open">Avaa Google Mapsissa</a>
+</div>
 </section>
 
 
@@ -201,7 +229,7 @@
 
 
 <footer>
-<img src="media/logo.webp" alt="" width="72" height="72" loading="lazy">
+<img src="media/logo-144.webp" alt="" width="72" height="72" loading="lazy" decoding="async">
 <h3 data-i18n="footer_h">Miesten kampaaja Tanja</h3>
 <p><a href="mailto:ttania96@gmail.com" class="email-link">ttania96@gmail.com</a></p>
 <p data-i18n="footer_p">© 2026 Kaikki oikeudet pidätetään.</p>
