@@ -39,6 +39,8 @@
   --brass-deep: #A9823A;
   --bristle: #EEE4CF;
   --smoke: #A89A86;
+  --ink: #000000;          /* logo must taust */
+  --ink-line: #3A2E24;
 
   --display: 'Anton', 'Fira Sans', Impact, sans-serif;
   --body: 'Fira Sans', system-ui, sans-serif;
@@ -356,7 +358,9 @@ h2 {
 /* ---------- Hinnakiri ---------- */
 #hinnakiri {
   max-width: none;
-  background: var(--walnut);
+  background: var(--ink);
+  border-top: 1px solid var(--ink-line);
+  border-bottom: 1px solid var(--ink-line);
 }
 
 #hinnakiri > * {
@@ -381,6 +385,7 @@ h2 {
 }
 
 .row {
+  color: var(--bristle);
   display: flex;
   align-items: baseline;
   gap: 12px;
@@ -391,13 +396,14 @@ h2 {
 .row i {
   flex: 1;
   min-width: 20px;
-  border-bottom: 2px dotted #7C624C;
+  border-bottom: 2px dotted #5E4A36;
   transform: translateY(-4px);
 }
 
 .row span { min-width: 0; overflow-wrap: break-word; }
 
 .row strong {
+  color: var(--brass);
   font-weight: 700;
   font-size: 20px;
   white-space: nowrap;
