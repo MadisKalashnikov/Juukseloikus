@@ -75,3 +75,15 @@ if (mapFacade) {
         iframe.focus();
     });
 }
+
+// Safari ei joonista triibulist pealkirja pärast fondi laadimist uuesti,
+// mistõttu tähed võivad jääda lõigatuks. Sunnime ühe ümberjoonistamise.
+const fadeTitle = document.querySelector(".fade-title");
+if (fadeTitle && document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(() => {
+        fadeTitle.style.webkitBackgroundClip = "border-box";
+        requestAnimationFrame(() => {
+            fadeTitle.style.webkitBackgroundClip = "";
+        });
+    });
+}

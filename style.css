@@ -84,7 +84,7 @@
 :lang(ru) .title,
 :lang(ru) footer h3,
 :lang(ru) .price-group h3 { font-weight: 900; letter-spacing: -.01em; }
-:lang(ru) .fade-title { font-size: clamp(38px, 5vw, 82px); max-width: none; }
+:lang(ru) .fade-title { font-size: clamp(38px, 5vw, 82px); max-width: none !important; }
 /* Soome pealkirjas on pikk sõna „KAMPAUKSESTA“ — väiksem suurus, et see mahuks */
 :lang(fi) .fade-title { font-size: clamp(44px, 5.4vw, 96px); }
 
@@ -250,7 +250,7 @@ nav {
   text-transform: uppercase;
   letter-spacing: -.005em;
   color: var(--bristle);
-  margin-bottom: 44px;
+  margin-bottom: var(--title-gap, 44px);
   max-width: 7.5em;
   overflow-wrap: break-word;
   -webkit-hyphens: manual;
@@ -260,6 +260,14 @@ nav {
 @supports ((-webkit-background-clip: text) or (background-clip: text)) {
   .fade-title {
     color: transparent;
+    -webkit-text-fill-color: transparent;
+    /* Safari joonistab triibud ainult kasti sees: anname tähtedele ruumi ümber,
+       negatiivne margin hoiab paigutuse samana */
+    padding: .1em .06em;
+    margin: -.1em -.06em calc(var(--title-gap, 44px) - .1em);
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+    max-width: calc(7.5em + .12em);
     background-image:
       linear-gradient(to bottom, var(--bristle) 0 38%, rgba(238, 228, 207, 0) 78%),
       repeating-linear-gradient(to bottom, var(--bristle) 0 3px, transparent 3px 7px);
@@ -738,7 +746,7 @@ footer p { font-size: 15px; }
     position: relative;
   }
 
-  .fade-title { font-size: clamp(48px, 14.5vw, 80px); margin-bottom: 32px; }
+  .fade-title { font-size: clamp(48px, 14.5vw, 80px); --title-gap: 32px; }
   :lang(fi) .fade-title { font-size: clamp(30px, 11vw, 80px); font-size: min(12.5cqi, 80px); }
   :lang(ru) .fade-title { font-size: clamp(26px, 8.6vw, 66px); font-size: min(11.5cqi, 66px); }
 
