@@ -23,6 +23,11 @@ const translations = {
     aria_menu: "Ava menüü", aria_top: "Tagasi üles",
     err_title: "404 – Lehte ei leitud | Juuksur Tanja", err_h: "Lehte ei leitud",
     err_p: "Vabandame, otsitud lehte ei eksisteeri või on see teisaldatud.",
+    alt_logo: "Juuksur Tanja logo", alt_hero: "Juuksuri käärid, kamm ja kaelahari puulaual",
+    alt_s1: "Meeste juukselõikus Helsingis", alt_s2: "Fade lõikus", alt_s3: "Habeme hooldus ja kujundamine",
+    map_title: "Helsingi kaardil",
+    consent_text: "Kasutame analüütikaküpsiseid (Google Analytics), et lehte paremaks teha. Võid need lubada või keelata.",
+    consent_accept: "Luba", consent_decline: "Keela", consent_settings: "Küpsiste seaded",
     err_home: "Avalehele"
   },
   fi: {
@@ -49,6 +54,11 @@ const translations = {
     aria_menu: "Avaa valikko", aria_top: "Takaisin ylös",
     err_title: "404 – Sivua ei löytynyt | Kampaaja Tanja", err_h: "Sivua ei löytynyt",
     err_p: "Pahoittelemme, etsimääsi sivua ei ole olemassa tai se on siirretty.",
+    alt_logo: "Kampaaja Tanja logo", alt_hero: "Kampaajan sakset, kampa ja niskaharja puupöydällä",
+    alt_s1: "Miesten hiustenleikkaus Helsingissä", alt_s2: "Fade-leikkaus", alt_s3: "Partahoito ja parran muotoilu",
+    map_title: "Helsinki kartalla",
+    consent_text: "Käytämme analytiikkaevästeitä (Google Analytics) sivuston kehittämiseen. Voit hyväksyä tai hylätä ne.",
+    consent_accept: "Hyväksy", consent_decline: "Hylkää", consent_settings: "Evästeasetukset",
     err_home: "Etusivulle"
   },
   ru: {
@@ -75,7 +85,43 @@ const translations = {
     aria_menu: "Открыть меню", aria_top: "Наверх",
     err_title: "404 – Страница не найдена | Парикмахер Таня", err_h: "Страница не найдена",
     err_p: "К сожалению, искомой страницы не существует или она была перемещена.",
+    alt_logo: "Логотип парикмахера Тани", alt_hero: "Ножницы, расчёска и сметка на деревянном столе",
+    alt_s1: "Мужская стрижка в Хельсинки", alt_s2: "Фейд-стрижка", alt_s3: "Уход за бородой и её оформление",
+    map_title: "Хельсинки на карте",
+    consent_text: "Мы используем аналитические cookie (Google Analytics), чтобы улучшать сайт. Вы можете разрешить или запретить их.",
+    consent_accept: "Разрешить", consent_decline: "Запретить", consent_settings: "Настройки cookie",
     err_home: "На главную"
+  },
+  en: {
+    title: "Barber Tanja",
+    description: "Men's barber in Helsinki. Professional men's haircuts, fade cuts and beard care. Book an appointment with Barber Tanja.",
+    nav_services: "Services", nav_prices: "Prices", nav_location: "Location",
+    book: "Book now",
+    hero_title: "Style starts with a haircut", hero_sub: "Men's barber in Helsinki",
+    info_hours: "Opening hours", info_hours_val: "Mon–Sat 10:00–20:00",
+    info_location: "Location", info_phone: "Phone", info_email: "Email",
+    services_h: "Services",
+    s1_h: "Men's haircut", s1_p: "Classic and modern men's haircuts tailored to your style.",
+    s2_h: "Fade cut", s2_p: "Precise fade technique, clean side finishing and a modern look.",
+    s3_h: "Beard care", s3_p: "Beard trimming, shaping and a neat finish.",
+    prices_h: "Prices",
+    p1: "Scissor cut", p2: "Scissor cut + hair wash", p3: "Fade cut",
+    p4: "Fade sides refresh", p5: "Fade cut + hair wash", p6: "Clipper cut",
+    p7: "Clipper cut + fade sides", p8: "Clipper cut + hair wash",
+    p9: "Mullet / Crop haircut", p10: "Mullet / Crop + hair wash",
+    p11: "Light beard trim", p12: "Head shave",
+    location_h: "Location", map_show: "Show map", map_open: "Open in Google Maps",
+    g1: "Haircuts", g2: "Fade", g3: "Clipper cuts", g4: "Beard", from: "from",
+    footer_h: "Men's barber Tanja", footer_p: "© 2026 All rights reserved.",
+    aria_menu: "Open menu", aria_top: "Back to top",
+    alt_logo: "Barber Tanja logo", alt_hero: "Barber's scissors, comb and neck brush on a wooden table",
+    alt_s1: "Men's haircut in Helsinki", alt_s2: "Fade cut", alt_s3: "Beard care and shaping",
+    map_title: "Helsinki on the map",
+    consent_text: "We use analytics cookies (Google Analytics) to improve the site. You can accept or decline them.",
+    consent_accept: "Accept", consent_decline: "Decline", consent_settings: "Cookie settings",
+    err_title: "404 – Page not found | Barber Tanja", err_h: "Page not found",
+    err_p: "Sorry, the page you are looking for does not exist or has been moved.",
+    err_home: "Home"
   }
 };
 
@@ -89,6 +135,11 @@ function setLanguage(lang) {
   document.querySelectorAll("[data-i18n]").forEach(el => {
     const key = el.dataset.i18n;
     if (t[key] !== undefined) el.textContent = t[key];
+  });
+
+  document.querySelectorAll("[data-i18n-alt]").forEach(el => {
+    const key = el.dataset.i18nAlt;
+    if (t[key] !== undefined) el.alt = t[key];
   });
 
   document.querySelector(".menu-toggle")?.setAttribute("aria-label", t.aria_menu);
@@ -108,3 +159,4 @@ document.querySelectorAll(".lang-switch button").forEach(btn => {
 let savedLang = "fi";
 try { savedLang = localStorage.getItem("lang") || "fi"; } catch (e) {}
 if (savedLang !== "fi" && translations[savedLang]) setLanguage(savedLang);
+document.documentElement.classList.remove("i18n-pending");

@@ -68,7 +68,9 @@ if (mapFacade) {
         const iframe = document.createElement("iframe");
         iframe.className = "map";
         iframe.src = mapFacade.dataset.src;
-        iframe.title = mapFacade.dataset.title;
+        const lang = document.documentElement.lang;
+        const t = typeof translations !== "undefined" ? translations[lang] : null;
+        iframe.title = (t && t.map_title) || mapFacade.dataset.title;
         iframe.allowFullscreen = true;
         iframe.referrerPolicy = "no-referrer-when-downgrade";
         mapFacade.replaceWith(iframe);
@@ -86,4 +88,50 @@ if (fadeTitle && document.fonts && document.fonts.ready) {
             fadeTitle.style.webkitBackgroundClip = "";
         });
     });
+}
+
+
+// Küpsiste nõusolek: Google Analytics laetakse ainult pärast „Hyväksy“ vajutamist
+const consentBanner = document.querySelector(".consent");
+if (consentBanner) {
+    const GA_ID = "G-KW1P29FR4W";
+
+    const getConsent = () => {
+        try { return localStorage.getItem("consent"); } catch (e) { return null; }
+    };
+
+    const removeGaCookies = () => {
+        const host = location.hostname;
+        document.cookie.split(";").forEach(c => {
+            const name = c.split("=")[0].trim();
+            if (!name.startsWith("_ga")) return;
+            [host, "." + host, "." + host.replace(/^www\./, "")].forEach(domain => {
+                document.cookie = `${name}=; Max-Age=0; path=/; domain=${domain}`;
+            });
+            document.cookie = `${name}=; Max-Age=0; path=/`;
+        });
+    };
+
+    const setConsent = (value) => {
+        try { localStorage.setItem("consent", value); } catch (e) {}
+        consentBanner.hidden = true;
+        if (value === "granted") {
+            window.loadAnalytics && window.loadAnalytics();
+        } else {
+            window["ga-disable-" + GA_ID] = true;
+            removeGaCookies();
+        }
+    };
+
+    consentBanner.querySelector(".consent-accept").addEventListener("click", () => setConsent("granted"));
+    consentBanner.querySelector(".consent-decline").addEventListener("click", () => setConsent("denied"));
+
+    document.querySelectorAll(".consent-open").forEach(btn => {
+        btn.addEventListener("click", () => {
+            consentBanner.hidden = false;
+            consentBanner.querySelector(".consent-accept").focus();
+        });
+    });
+
+    if (!getConsent()) consentBanner.hidden = false;
 }
