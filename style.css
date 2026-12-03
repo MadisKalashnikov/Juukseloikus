@@ -177,6 +177,8 @@ nav {
   list-style: none;
 }
 
+.nav-links li { text-align: center; }
+
 .nav-links a {
   text-decoration: none;
   color: var(--bristle);
@@ -196,6 +198,7 @@ nav {
   border: 0;
   cursor: pointer;
   transition: background .2s ease;
+  text-align: center; /* laius on lukustatud pikima keele järgi, tekst jääb keskele */
 }
 
 .booking-btn {
